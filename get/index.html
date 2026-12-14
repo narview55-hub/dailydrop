@@ -26,7 +26,8 @@
   const $ = id => document.getElementById(id);
   const fail = t => { $('name').textContent = 'Something went wrong'; $('msg').textContent = t; };
   const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
-  const [id, key] = decodeURIComponent(location.hash.slice(1)).split('~');
+  const [id, rawKey] = decodeURIComponent(location.hash.slice(1)).split('~');
+  const key = ((rawKey || '').match(/^[A-Za-z0-9_-]+/) || [''])[0];
   if (!id || !key || !/^[a-z0-9-]+$/.test(id)) {
     fail('This download link is incomplete. Use the full link from your checkout confirmation.');
   } else {
