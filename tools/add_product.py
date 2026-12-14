@@ -8,7 +8,7 @@ committed):
       --desc "A 12-page printable planner." --price 7 --type application/pdf
 
 Attach the Stripe payment link so the product shows in the shop:
-  python3 tools/add_product.py link --id <id> --link https://buy.stripe.com/...
+  python3 tools/add_product.py link --id <id> --link https://buy.stripe.com/... --plink plink_...
 
 Hide a product from the shop (its download page keeps working for buyers):
   python3 tools/add_product.py hide --id <id>
@@ -83,6 +83,7 @@ if __name__ == "__main__":
     s = sub.add_parser("link")
     s.add_argument("--id", required=True)
     s.add_argument("--link", required=True)
+    s.add_argument("--plink", help="Stripe payment link id (plink_...)")
     s = sub.add_parser("hide")
     s.add_argument("--id", required=True)
     a = ap.parse_args()
@@ -91,6 +92,6 @@ if __name__ == "__main__":
     elif a.cmd == "link":
         if not a.link.startswith("https://"):
             sys.exit("link must start with https://")
-        setfield(a.id, link=a.link)
+        setfield(a.id, link=a.link, plink=a.plink)
     else:
         setfield(a.id, active=False)
