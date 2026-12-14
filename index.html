@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Drop</title>
+<meta name="description" content="Daily Drop sells ready-to-use digital downloads: templates, planners, printables and short guides. Pay once by card and download instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="./">Daily Drop</a>
+  <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#policies">Policies</a></nav>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>New digital downloads, every day.</h1>
+    <p>Daily Drop sells ready-to-use digital products: templates, planners, printables and short guides. Pay once by card and download your file instantly.</p>
+    <a class="btn" href="#shop">See the latest drops</a>
+  </div>
+  <svg viewBox="0 0 420 320" role="img" aria-label="A stack of digital download cards with a download arrow">
+    <rect x="0" y="0" width="420" height="320" rx="14" fill="var(--soft)"/>
+    <ellipse cx="215" cy="282" rx="150" ry="14" fill="var(--rule)"/>
+    <g transform="rotate(-8 210 170)"><rect x="95" y="70" width="210" height="200" rx="12" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><rect x="115" y="92" width="110" height="10" rx="5" fill="var(--rule)"/></g>
+    <g transform="rotate(4 210 170)"><rect x="105" y="60" width="210" height="200" rx="12" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><rect x="125" y="82" width="130" height="10" rx="5" fill="var(--rule)"/></g>
+    <rect x="115" y="50" width="210" height="210" rx="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M285 50 h28 a12 12 0 0 1 12 12 v28 z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="137" y="74" width="120" height="12" rx="6" fill="var(--ink)"/>
+    <rect x="137" y="96" width="160" height="8" rx="4" fill="var(--rule)"/>
+    <rect x="137" y="112" width="140" height="8" rx="4" fill="var(--rule)"/>
+    <rect x="137" y="128" width="150" height="8" rx="4" fill="var(--rule)"/>
+    <circle cx="220" cy="198" r="38" fill="var(--teal)"/>
+    <path d="M220 178 v32 M206 198 l14 14 l14 -14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="300" y="226" width="90" height="38" rx="8" fill="var(--ink)"/>
+    <text x="345" y="251" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="var(--bg)">.pdf .xlsx</text>
+  </svg>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+  <h2>Latest drops</h2>
+  <div id="products"><p class="date">Loading products…</p></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Pick a product</b><span>Each drop lists exactly what's in the file and its price in US dollars.</span></li>
+    <li><b>Pay securely</b><span>Checkout is handled by Stripe. We never see or store your card details.</span></li>
+    <li><b>Download instantly</b><span>After payment you're taken straight to your download page.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="policies"><div class="wrap">
+  <h2>Store policies</h2>
+  <div class="pol">
+    <div><h3>Refunds</h3><p>All products are digital downloads. If a file doesn't open or isn't what its description says, ask within 14 days of purchase for a full refund.</p></div>
+    <div><h3>Delivery</h3><p>Products are delivered digitally right after payment. Nothing is shipped.</p></div>
+    <div><h3>Privacy</h3><p>We only use the details from your purchase to process the payment and deliver your file. Payments are processed by Stripe.</p></div>
+    <div><h3>Terms</h3><p>Files are for personal use and may not be resold or redistributed. Prices are in US dollars. There are no subscriptions.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Daily Drop · Digital downloads</span><span>Secure payments by Stripe</span></div></footer>
+
+<script>
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const box = document.getElementById('products');
+  const empty = '<div class="empty"><h3>The first drops land this week.</h3><p>New digital products are added here every day. Check back soon.</p></div>';
+  fetch('products.json?v=' + Date.now()).then(r => r.json()).then(list => {
+    const P = (list || []).filter(p => p.active !== false && p.link && /^https:\/\//.test(p.link));
+    P.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    box.innerHTML = !P.length ? empty : '<div class="grid">' + P.map(p =>
+      '<article class="card"><span class="date">' + esc(p.date) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+      '<div class="row"><span class="price">$' + esc(Number(p.price).toFixed(2)) + '</span>' +
+      '<a class="btn" href="' + esc(p.link) + '">Buy now</a></div></article>').join('') + '</div>';
+  }).catch(() => { box.innerHTML = empty; });
+}
+</script>
+</body>
+</html>

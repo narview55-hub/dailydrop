@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your download · Daily Drop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../">Daily Drop</a></div></header>
+<section class="band"><div class="get">
+  <h1 style="font-size:clamp(32px,5vw,44px)">Thanks for your purchase.</h1>
+  <div class="box">
+    <h2 id="name" style="font-size:26px">Preparing your file…</h2>
+    <p class="msg" id="msg">This takes a second.</p>
+    <a class="btn" id="dl" href="#" hidden>Download</a>
+  </div>
+  <p class="msg" style="margin-top:20px">Bookmark this page to download again later. If the file doesn't open or isn't what was described, you can ask for a refund within 14 days.</p>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Daily Drop · Digital downloads</span><span>Secure payments by Stripe</span></div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const fail = t => { $('name').textContent = 'Something went wrong'; $('msg').textContent = t; };
+  const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  const [id, key] = decodeURIComponent(location.hash.slice(1)).split('~');
+  if (!id || !key || !/^[a-z0-9-]+$/.test(id)) {
+    fail('This download link is incomplete. Use the full link from your checkout confirmation.');
+  } else {
+    Promise.all([
+      fetch('../products.json?v=' + Date.now()).then(r => r.json()),
+      fetch('../files/' + id + '.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }),
+      crypto.subtle.importKey('raw', b64(key), 'AES-GCM', false, ['decrypt'])
+    ]).then(async ([list, buf, k]) => {
+      const p = (list || []).find(x => x.id === id) || {};
+      const data = new Uint8Array(buf);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, k, data.slice(12));
+      const url = URL.createObjectURL(new Blob([plain], { type: p.type || 'application/octet-stream' }));
+      $('name').textContent = p.name || 'Your file';
+      $('msg').textContent = 'Your file is ready' + (p.filename ? ': ' + p.filename : '') + '.';
+      const a = $('dl'); a.href = url; a.download = p.filename || id; a.hidden = false;
+    }).catch(() => fail('We couldn\'t unlock this file. Check that you used the full link from your checkout confirmation.'));
+  }
+}
+</script>
+</body>
+</html>
