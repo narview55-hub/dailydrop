@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Drop</title>
 <meta name="description" content="Daily Drop sells ready-to-use digital downloads: templates, planners, printables and short guides. Pay once by card and download instantly.">
+<link rel="canonical" href="https://narview55-hub.github.io/dailydrop/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Drop · Digital downloads">
+<meta property="og:description" content="Ready-to-use digital downloads: templates, planners, printables and short guides. Pay once by card and download instantly.">
+<meta property="og:url" content="https://narview55-hub.github.io/dailydrop/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -75,9 +80,16 @@
     const P = (list || []).filter(p => p.active !== false && p.link && /^https:\/\//.test(p.link));
     P.sort((a, b) => String(b.date).localeCompare(String(a.date)));
     box.innerHTML = !P.length ? empty : '<div class="grid">' + P.map(p =>
-      '<article class="card"><span class="date">' + esc(p.date) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
+    {
+      const page = 'p/' + encodeURIComponent(p.id) + '.html';
+      const pv = (p.preview || [])[0];
+      return '<article class="card">' +
+      (pv ? '<a class="thumb" href="' + page + '"><img src="' + esc(pv.src) + '" alt="' + esc(pv.alt) + '" loading="lazy"></a>' : '') +
+      '<span class="date">' + esc(p.date) + '</span><h3><a href="' + page + '">' + esc(p.name) + '</a></h3><p>' + esc(p.desc) + '</p>' +
+      '<a class="more" href="' + page + '">See what\'s inside</a>' +
       '<div class="row"><span class="price">$' + esc(Number(p.price).toFixed(2)) + '</span>' +
-      '<a class="btn" href="' + esc(p.link) + '">Buy now</a></div></article>').join('') + '</div>';
+      '<a class="btn" href="' + esc(p.link) + '">Buy now</a></div></article>';
+    }).join('') + '</div>';
   }).catch(() => { box.innerHTML = empty; });
 }
 </script>

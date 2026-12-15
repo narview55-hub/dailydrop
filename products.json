@@ -9,7 +9,13 @@
     "type": "application/pdf",
     "link": "https://buy.stripe.com/eVqbJ129N6BY02M9Jh0RG00",
     "active": true,
-    "plink": "plink_1UmauyDgMtxGdHt3TlvhRUP0"
+    "plink": "plink_1UmauyDgMtxGdHt3TlvhRUP0",
+    "details": [
+      "Printable PDF, 19 pages, US Letter.",
+      "A month-by-month review of 2026, a wins list, a life balance check and reflection prompts.",
+      "A letter from the end of 2027, three goal worksheets with if-then plans, and a quarterly plan.",
+      "A 2027 calendar plus a reusable monthly habit tracker and check-in."
+    ]
   },
   {
     "id": "no-buy-low-buy-year-2027-tracker-69bcf8",
@@ -21,6 +27,26 @@
     "type": "application/zip",
     "link": "https://buy.stripe.com/5kQ8wPg0D8K616Q7B90RG01",
     "active": true,
-    "plink": "plink_1Uml2aDgMtxGdHt3tBtffgh2"
+    "plink": "plink_1Uml2aDgMtxGdHt3tBtffgh2",
+    "details": [
+      "Spreadsheet (.xlsx, no macros) using only standard functions supported by Excel, LibreOffice Calc and Google Sheets.",
+      "Tabs: Start Here, Dashboard, My Rules, Daily Check-in (every day from Jan 1 to Dec 31, 2027), Walked-Away Log, 30-Day Wishlist with a countdown, Planned Exceptions with budget vs. actual, and a filled-in Example.",
+      "The Dashboard fills in on its own: days on track, on-track rate, slips, longest and current streak, unplanned spending, money walked away from, and a month-by-month table.",
+      "Printable PDF, 20 pages, US Letter: how to use and challenge setup, my rules, planned exceptions, 12 monthly calendars for 2027, year at a glance, 30-day wishlist, walked-away log, end-of-year reflection.",
+      "Delivered as one ZIP file (about 170 KB) with a short read-me.",
+      "A tracking tool for your own spending rules, not financial advice."
+    ],
+    "preview": [
+      {
+        "src": "img/no-buy-low-buy-year-2027-tracker-69bcf8-1.png",
+        "alt": "The printable PDF's cover page and its January 2027 calendar page",
+        "caption": "Printable PDF: cover and the January 2027 calendar page."
+      },
+      {
+        "src": "img/no-buy-low-buy-year-2027-tracker-69bcf8-2.png",
+        "alt": "The spreadsheet's Dashboard tab showing totals, streaks and a month-by-month table",
+        "caption": "Spreadsheet Dashboard, shown here with sample entries."
+      }
+    ]
   }
 ]
