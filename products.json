@@ -48,5 +48,40 @@
         "caption": "Spreadsheet Dashboard, shown here with sample entries."
       }
     ]
+  },
+  {
+    "id": "mileage-log-2026-2027-spreadsheet-printa-b96012",
+    "name": "Mileage Log 2026 & 2027: Spreadsheet + Printable Logbook",
+    "desc": "A ZIP with a 9-tab .xlsx mileage log (no macros) that values each trip at the IRS business rate for its date (72.5\u00a2 a mile to June 30, 2026, 76\u00a2 from July 1, 2026, plus a cell for the 2027 rate) with monthly, rate-period and per-vehicle totals, and a 35-page printable US Letter logbook for 2027.",
+    "price": 7.0,
+    "date": "2026-12-15",
+    "filename": "Mileage-Log-2026-2027.zip",
+    "type": "application/zip",
+    "link": "https://buy.stripe.com/3cI14n15Jf8ubLug7F0RG02",
+    "active": true,
+    "plink": "plink_1UmwP8DgMtxGdHt3GcSBF3cG",
+    "details": [
+      "Spreadsheet (.xlsx, no macros) using only standard functions supported by Excel, LibreOffice Calc and Google Sheets.",
+      "Tabs: Start Here, Settings, Routes, Trip Log (3,000 rows), Dashboard, Monthly, Year Summary, 2026 Catch-Up, and a filled-in Example.",
+      "Each trip is valued at the IRS business standard mileage rate for its date: 72.5\u00a2 a mile from January 1 to June 30, 2026 and 76\u00a2 from July 1, 2026 (IRS Notice 2026-10 and Announcement 2026-11).",
+      "The 2027 rate hadn't been announced when this was made: type it into one cell in Settings once the IRS publishes it, and every 2027 trip updates.",
+      "Miles come from odometer readings, a saved route or miles you type. Checks flag trips with no business purpose, no miles, no rate, or an odometer end lower than the start.",
+      "Year Summary: total, business, commuting and other miles per vehicle (up to 3) from the January 1 and December 31 odometer readings you enter for each year.",
+      "Printable PDF, 35 pages, US Letter: how to use, vehicle and odometer record, saved routes, 24 trip log pages for January to December 2027, monthly totals, a 2026 two-rate catch-up page, a year-end summary and 4 extra undated log pages.",
+      "Delivered as one ZIP file (about 195 KB) with a short read-me.",
+      "A record-keeping tool, not tax advice."
+    ],
+    "preview": [
+      {
+        "src": "img/mileage-log-2026-2027-spreadsheet-printa-b96012-1.png",
+        "alt": "The printable logbook's cover page and its January 2027 trip log page",
+        "caption": "Printable PDF: cover and a January 2027 trip log page."
+      },
+      {
+        "src": "img/mileage-log-2026-2027-spreadsheet-printa-b96012-2.png",
+        "alt": "The spreadsheet's Trip Log and Dashboard tabs with totals split by 2026 rate period",
+        "caption": "Spreadsheet Trip Log and Dashboard, shown here with sample trips (your copy starts empty)."
+      }
+    ]
   }
 ]
