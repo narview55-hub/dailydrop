@@ -118,5 +118,41 @@
         "caption": "Spreadsheet 1099 Review and Payments tabs, shown with the made-up sample data from the example copy (some Review columns hidden to fit)."
       }
     ]
+  },
+  {
+    "id": "nanny-household-employee-payroll-tracker-b2e285",
+    "name": "Nanny & Household Employee Payroll Tracker 2026 & 2027: Spreadsheet + Printables",
+    "desc": "A ZIP with a 9-tab .xlsx household payroll tracker (no macros) that works out each paycheck's social security (up to the wage base) and Medicare from the 2026 and 2027 figures ($3,000 and $3,100 thresholds; $184,500 and $192,300 wage bases) and totals each year for Form W-2 boxes 1-6 and Schedule H, including FUTA, plus a filled-in example copy and a 30-page printable US Letter PDF.",
+    "price": 12.0,
+    "date": "2026-12-16",
+    "filename": "Household-Payroll-Tracker-2026-2027.zip",
+    "type": "application/zip",
+    "link": "https://buy.stripe.com/3cIeVd01FgcycPyf3B0RG04",
+    "active": true,
+    "plink": "plink_1UnIzfDgMtxGdHt3Tzy6uq6n",
+    "details": [
+      "Spreadsheet (.xlsx, no macros) using only standard functions supported by Excel, LibreOffice Calc and Google Sheets.",
+      "Tabs: Start Here, Settings, Employees (up to 10), Pay Log (1,000 paychecks), Quarterly, Year-End, Tax Payments, Time Off and Deadlines. A second copy filled with made-up employees shows how it works.",
+      "Pay Log: gross pay from hours, rates and other cash pay; the social security (6.2%, stopping at the wage base) and Medicare (1.45%) to withhold once an employee's wages will reach the year's threshold, or none if you pay the employee's share yourself; net pay; and flags for missing or odd entries.",
+      "Figures filled in: a $3,000 cash wage threshold and $184,500 social security wage base for 2026, and $3,100 and $192,300 for 2027 (IRS Publication 926 (2026); SSA, October 2026); FUTA at 0.6% of the first $7,000 per employee, with a cell for your state's credit reduction (California: 1.5% for 2026).",
+      "Year-End: pick 2026 or 2027 to see, per employee, whether wages reached the threshold, tax due vs. withheld (what to collect or repay), W-2 boxes 1-6 and FUTA wages; then the Schedule H totals and what employing someone cost you beyond wages.",
+      "Quarterly: cash wages per quarter for the $1,000 FUTA test (leaving out wages to your spouse, child under 21 or parent), and estimated household taxes per quarter for estimated tax payments.",
+      "Printable PDF, 30 pages, US Letter: the 2026 and 2027 numbers and rules, key dates (W-2s for 2026 wages due February 1, 2027), a new employee checklist, 2 employee records, pay agreement notes, 4 weekly timesheets, 4 pay statements, a payroll register for each month of 2027 with quarter totals, a quarterly summary, tax payment and time off logs, and year-end W-2 and Schedule H worksheets for 2026 and 2027 wages.",
+      "Delivered as one ZIP file (about 440 KB) with a short read-me.",
+      "Doesn't calculate federal or state income tax withholding, state unemployment or local taxes, or apply state wage and overtime laws.",
+      "A record-keeping and calculation tool, not tax, payroll or legal advice. Not affiliated with the IRS or SSA."
+    ],
+    "preview": [
+      {
+        "src": "img/nanny-household-employee-payroll-tracker-b2e285-1.png",
+        "alt": "The printable PDF's cover page and its 'numbers for 2026 and 2027' page",
+        "caption": "Printable PDF: cover and the 2026 and 2027 figures page."
+      },
+      {
+        "src": "img/nanny-household-employee-payroll-tracker-b2e285-2.png",
+        "alt": "A simplified view of the spreadsheet's Pay Log and Year-End tabs with W-2 box and Schedule H totals",
+        "caption": "Simplified view of the spreadsheet's Pay Log and Year-End tabs with the made-up example data (some columns hidden; your copy starts empty)."
+      }
+    ]
   }
 ]
