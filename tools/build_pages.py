@@ -29,13 +29,13 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 {og_image}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="../">Daily Drop</a>
+  <a class="logo" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 14h10"/></svg></span>Daily Drop</a>
   <nav><a href="../#shop">Shop</a><a href="../#how">How it works</a><a href="../#policies">Policies</a></nav>
 </div></header>
 """
@@ -68,13 +68,13 @@ def page(p):
         og_image=f'<meta property="og:image" content="{img}">\n' if img else "",
         ld=json.dumps(ld).replace("</", "<\\/"))]
     out.append('<section class="band product"><div class="wrap">')
-    out.append('<p class="crumbs"><a href="../#shop">All drops</a></p>')
+    out.append('<p class="crumbs"><a class="link" href="../#shop">← All drops</a></p>')
     out.append('<div class="prod">')
     out.append('<div class="info">')
     out.append(f"<h1>{E(p['name'])}</h1>")
     out.append(f'<p class="lede">{E(p["desc"])}</p>')
     out.append(f'<div class="buy"><span class="price">${float(p["price"]):.2f}</span>'
-               f'<a class="btn" href="{E(p["link"])}">Buy now</a></div>')
+               f'<a class="btn" href="{E(p["link"])}">Buy now <span class="arr" aria-hidden="true">→</span></a></div>')
     out.append('<p class="msg">Pay once by card through Stripe. You go straight to your download page after payment. '
                'If the file doesn\'t open or isn\'t what this page describes, ask for a refund within 14 days.</p>')
     if p.get("details"):
