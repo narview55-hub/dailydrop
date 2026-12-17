@@ -7,6 +7,7 @@ Ready-made spreadsheets, printable trackers and logbooks for the paperwork you p
 <!-- readme-products:start -->
 ## Products
 
+- [Summer Camp & Childcare Planner 2027: Spreadsheet + Printables](https://narview55-hub.github.io/dailydrop/p/summer-camp-childcare-planner-2027-sprea-5c6023.html): $9.00
 - [Nanny & Household Employee Payroll Tracker 2026 & 2027: Spreadsheet + Printables](https://narview55-hub.github.io/dailydrop/p/nanny-household-employee-payroll-tracker-b2e285.html): $12.00
 - [Mileage Log 2026 & 2027: Spreadsheet + Printable Logbook](https://narview55-hub.github.io/dailydrop/p/mileage-log-2026-2027-spreadsheet-printa-b96012.html): $7.00
 - [1099 Contractor & W-9 Tracker 2026 & 2027: Spreadsheet + Printables](https://narview55-hub.github.io/dailydrop/p/1099-contractor-w-9-tracker-2026-2027-sp-7581be.html): $9.00

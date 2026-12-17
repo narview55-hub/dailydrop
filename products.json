@@ -154,5 +154,41 @@
         "caption": "Simplified view of the spreadsheet's Pay Log and Year-End tabs with the made-up example data (some columns hidden; your copy starts empty)."
       }
     ]
+  },
+  {
+    "id": "summer-camp-childcare-planner-2027-sprea-5c6023",
+    "name": "Summer Camp & Childcare Planner 2027: Spreadsheet + Printables",
+    "desc": "A ZIP with an .xlsx summer planner (no macros) that maps up to 15 weeks for up to 4 kids, flags weeks with no care and camps whose hours don't cover your workday, counts down to each registration opening and totals costs and what counts toward a dependent care FSA ($7,500 household limit), plus a filled-in example copy and an 18-page printable US Letter PDF.",
+    "price": 9.0,
+    "date": "2026-12-17",
+    "filename": "Summer-Camp-Planner-2027.zip",
+    "type": "application/zip",
+    "link": "https://buy.stripe.com/7sYbJ13dRbWicPy1cL0RG05",
+    "active": true,
+    "plink": "plink_1UnfO4DgMtxGdHt3FlBGKLr1",
+    "details": [
+      "Spreadsheet (.xlsx, no macros) using only standard functions supported by Excel, LibreOffice Calc and Google Sheets.",
+      "Tabs: Start Here, Dashboard, Settings, Camp Options (40 rows), Summer Grid (up to 4 kids and 15 weeks), Checks & Costs, Key Dates and FSA Claims (200 rows), plus a hidden helper tab for the dropdown lists. A second copy filled with a made-up family shows how the checks work.",
+      "Summer Grid: pick a camp, sitter, relative or vacation for each child each week from a dropdown. Weeks with no care turn red, and holiday or camp-closed weeks are flagged (2027's Memorial Day, Juneteenth observed Fri June 18, Independence Day observed Mon July 5 and Labor Day are filled in).",
+      "Checks: care that starts after your drop-off time, ends before your pick-up time or has no hours entered; grid picks missing from Camp Options or marked 'Not going'; and FSA warnings for overnight camp, summer school or tutoring and weeks after a child turns 13 (the birthday week counts only the days before it).",
+      "Key Dates: every registration opening (with its time), early-bird deadline, deposit, balance and cancellation deadline in date order with days left; past-due deposits and balances turn red, and the Dashboard shows the next 10 dates.",
+      "Costs per child, per week and for the summer against your budget, with each camp's booked weeks, total and balance after deposit.",
+      "Dependent care FSA: the $7,500 household limit for 2026 and 2027 ($3,750 if married filing separately), how much of your summer plan counts toward it, and a claims log showing what's left to submit and to be reimbursed.",
+      "Printable PDF, 18 pages, US Letter: how to use, 2027 short weeks, registration-day checklist, questions to ask camps, a May-September 2027 calendar, family needs and work schedules, research pages for 6 camps, a comparison table, a registration tracker, summer at a glance (15 weeks), a pickup and drop-off plan, costs and payments, FSA rules and provider info, an FSA claims log, forms and packing checklists, school days off, backup care and contacts, and notes.",
+      "Delivered as one ZIP file (about 250 KB) with a short read-me.",
+      "A planning and record-keeping tool, not tax, legal or financial advice. Not affiliated with the IRS. Camp names in the example are made up."
+    ],
+    "preview": [
+      {
+        "src": "img/summer-camp-childcare-planner-2027-sprea-5c6023-1.png",
+        "alt": "The printable PDF's cover page and its Summer at a Glance page with 15 weeks from May 31 to September 10, 2027",
+        "caption": "Printable PDF: cover and the Summer at a Glance page."
+      },
+      {
+        "src": "img/summer-camp-childcare-planner-2027-sprea-5c6023-2.png",
+        "alt": "The spreadsheet's Summer Grid with a camp picked for each child each week, a week with two gaps in red, and the Dashboard totals",
+        "caption": "Spreadsheet Summer Grid and Dashboard, shown with the made-up example (your copy starts empty)."
+      }
+    ]
   }
 ]
