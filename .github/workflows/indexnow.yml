@@ -1,0 +1,50 @@
+# Tells IndexNow search engines (Bing and partners) about new or changed shop pages after each push.
+# Needs no secrets or accounts: the public key file sits in the site root.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "products.json", "p/**", "*.html", "sitemap.xml", "*.txt"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for GitHub Pages to serve this commit
+        run: |
+          key=$(ls | grep -E '^[0-9a-f]{32}\.txt$')
+          site=https://narview55-hub.github.io/dailydrop
+          sleep 30
+          for i in $(seq 1 40); do
+            ok=1
+            for f in sitemap.xml index.html "$key"; do
+              [ "$(curl -fsSL "$site/$f?nocache=$RANDOM" || true)" = "$(cat "$f")" ] || ok=0
+            done
+            if [ "$ok" = 1 ]; then
+              echo "Pages is serving this commit"; exit 0
+            fi
+            sleep 30
+          done
+          echo "::warning title=IndexNow::Pages did not serve this commit within 20 minutes; submitting anyway"
+      - name: Submit to IndexNow
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then
+            python3 tools/indexnow.py --all
+          else
+            python3 tools/indexnow.py --changed "$before" "${{ github.sha }}"
+          fi

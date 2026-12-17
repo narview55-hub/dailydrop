@@ -51,7 +51,27 @@ def meta_desc(p):
     return d if len(d) <= 158 else d[:155].rsplit(" ", 1)[0] + "…"
 
 
-def page(p):
+def fmt_date(d):
+    try:
+        return datetime.date.fromisoformat(str(d)).strftime("%a, %b %-d, %Y")
+    except ValueError:
+        return E(str(d))
+
+
+def card(p, prefix):
+    """Static product card; same markup the shop's script renders. prefix is the path back to the site root."""
+    page_url = f"{prefix}p/{p['id']}.html" if prefix else f"p/{p['id']}.html"
+    pv = (p.get("preview") or [None])[0]
+    visual = (f'<img src="{prefix}{E(pv["src"])}" alt="{E(pv.get("alt", ""))}" loading="lazy">' if pv
+              else f'<div class="cover"><small>Daily Drop</small><b>{E(p["name"])}</b></div>')
+    return (f'<article class="card"><a class="thumb" href="{page_url}" tabindex="-1" aria-hidden="true">{visual}</a>'
+            f'<div class="body"><span class="date">{fmt_date(p.get("date"))}</span>'
+            f'<h3><a href="{page_url}">{E(p["name"])}</a></h3><p>{E(p["desc"])}</p>'
+            f'<div class="row"><span class="price">${float(p["price"]):.2f}</span>'
+            f'<a class="btn" href="{E(p["link"])}">Buy now</a></div></div></article>')
+
+
+def page(p, others=()):
     url = f"{SITE}p/{p['id']}.html"
     previews = p.get("preview") or []
     img = SITE + previews[0]["src"] if previews else None
@@ -89,8 +109,49 @@ def page(p):
                        + (f'<figcaption>{E(x["caption"])}</figcaption>' if x.get("caption") else "") + "</figure>")
         out.append("</div>")
     out.append("</div></div></section>")
+    if others:
+        out.append('<section class="band more"><div class="wrap">')
+        out.append('<div class="head"><h2>More from Daily Drop</h2><p><a class="link" href="../#shop">See all drops</a></p></div>')
+        out.append('<div class="grid">' + "".join(card(o, "../") for o in others) + "</div>")
+        out.append("</div></section>")
     out.append(FOOT)
     return "\n".join(out)
+
+
+START, END = "<!-- static-products:start -->", "<!-- static-products:end -->"
+
+
+def write_static_list(newest):
+    """Put a plain list of live products into index.html so crawlers and no-JS visitors see them.
+    The shop's script replaces it with the full layout once products.json loads."""
+    path = os.path.join(ROOT, "index.html")
+    with open(path) as f:
+        s = f.read()
+    if START not in s or END not in s:
+        print("index.html has no static-products markers; skipped the static list")
+        return
+    inner = ('<div class="head"><h2>All drops</h2><p>' + f"{len(newest)} ready to download</p></div>"
+             '<div class="grid">' + "".join(card(p, "") for p in newest) + "</div>") if newest else (
+             '<div class="empty"><h3>The first drops land this week.</h3>'
+             '<p>New digital products are added here every day. Check back soon.</p></div>')
+    a, rest = s.split(START, 1)
+    _, b = rest.split(END, 1)
+    with open(path, "w") as f:
+        f.write(a + START + "\n" + inner + "\n" + END + b)
+
+
+def write_readme_list(newest):
+    path = os.path.join(ROOT, "README.md")
+    a_mark, b_mark = "<!-- readme-products:start -->", "<!-- readme-products:end -->"
+    with open(path) as f:
+        s = f.read()
+    if a_mark not in s or b_mark not in s:
+        return
+    rows = [f"- [{p['name']}]({SITE}p/{p['id']}.html): ${float(p['price']):.2f}" for p in newest]
+    a, rest = s.split(a_mark, 1)
+    _, b = rest.split(b_mark, 1)
+    with open(path, "w") as f:
+        f.write(a + a_mark + "\n" + ("## Products\n\n" + "\n".join(rows) + "\n" if rows else "") + b_mark + b)
 
 
 def main():
@@ -99,11 +160,15 @@ def main():
     live = [p for p in items if p.get("active") is not False and str(p.get("link") or "").startswith("https://")]
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
     keep = set()
+    newest = sorted(live, key=lambda x: str(x.get("date") or ""), reverse=True)
     for p in live:
         name = f"{p['id']}.html"
         keep.add(name)
+        others = [o for o in newest if o["id"] != p["id"]][:3]
         with open(os.path.join(ROOT, "p", name), "w") as f:
-            f.write(page(p))
+            f.write(page(p, others))
+    write_static_list(newest)
+    write_readme_list(newest)
     for name in os.listdir(os.path.join(ROOT, "p")):
         if name.endswith(".html") and name not in keep:
             os.remove(os.path.join(ROOT, "p", name))
