@@ -23,4 +23,5 @@ A static shop for digital downloads, served by GitHub Pages at https://narview55
 - Product files live in `files/` encrypted with AES-256-GCM. Each product's key exists only in the private delivery URL that its Stripe payment link redirects buyers to after payment (`get/#<id>~<key>`). Keys are never committed.
 - `tools/add_product.py` encrypts a file, registers the product, and attaches its checkout link.
 - `tools/build_pages.py` builds a static page per live product (`p/<id>.html`, with optional `details` bullets and `preview` images from `img/`), `sitemap.xml`, the static product list in `index.html` and the product list in this README. Run it after `add`/`link`/`hide`.
+- Free tool pages are hand-written `.html` files in the site root (for example `mileage-deduction-calculator-2026.html`). They link to related products, appear in the home page's Free tools section and go into `sitemap.xml`. A product's optional `tool` field links its page to one.
 - `tools/indexnow.py` and `.github/workflows/indexnow.yml` tell IndexNow search engines (Bing and partners) about new or changed pages after each push. The public IndexNow key is the `.txt` file in the site root.

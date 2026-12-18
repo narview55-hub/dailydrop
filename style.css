@@ -154,3 +154,5 @@ footer a{color:inherit}
 .shots img{display:block;width:100%;height:auto}
 .shots figcaption{font-size:14px;color:var(--mute);padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
 .more{border-top:1px solid var(--line);background:var(--surface)}
+.tool-link{margin:4px 0 0;font-size:15px}
+@media(max-width:520px){nav a{padding:8px 7px;font-size:14px}}

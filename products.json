@@ -82,7 +82,11 @@
         "alt": "The spreadsheet's Trip Log and Dashboard tabs with totals split by 2026 rate period",
         "caption": "Spreadsheet Trip Log and Dashboard, shown here with sample trips (your copy starts empty)."
       }
-    ]
+    ],
+    "tool": {
+      "href": "mileage-deduction-calculator-2026.html",
+      "text": "Free: 2026 mileage deduction calculator, split at July 1"
+    }
   },
   {
     "id": "1099-contractor-w-9-tracker-2026-2027-sp-7581be",

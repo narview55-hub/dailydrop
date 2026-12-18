@@ -7,6 +7,8 @@ Run after adding or linking a product:
 Optional product fields used here (set them in products.json):
   "details":  ["bullet", ...]                 what's inside, shown as a list
   "preview":  [{"src": "img/x.png", "alt": "...", "caption": "..."}]
+  "tool":     {"href": "free-tool.html", "text": "..."}   a free page on the site that goes with it
+Free tool pages are hand-written .html files in the site root (not index.html); they go into sitemap.xml too.
 Only products that are active and have a checkout link get a page and a sitemap entry.
 This script never reads or writes keys or delivery URLs.
 """
@@ -36,7 +38,7 @@ HEAD = """<!DOCTYPE html>
 <body>
 <header><div class="wrap">
   <a class="logo" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 14h10"/></svg></span>Daily Drop</a>
-  <nav><a href="../#shop">Shop</a><a href="../#how">How it works</a><a href="../#policies">Policies</a></nav>
+  <nav><a href="../#shop">Shop</a><a href="../#tools">Free tools</a><a href="../#how">How it works</a><a href="../#policies">Policies</a></nav>
 </div></header>
 """
 
@@ -97,6 +99,8 @@ def page(p, others=()):
                f'<a class="btn" href="{E(p["link"])}">Buy now <span class="arr" aria-hidden="true">→</span></a></div>')
     out.append('<p class="msg">Pay once by card through Stripe. You go straight to your download page after payment. '
                'If the file doesn\'t open or isn\'t what this page describes, ask for a refund within 14 days.</p>')
+    if p.get("tool"):
+        out.append(f'<p class="tool-link"><a class="link" href="../{E(p["tool"]["href"])}">{E(p["tool"]["text"])} →</a></p>')
     if p.get("details"):
         out.append("<h2>What's inside</h2><ul class=\"details\">")
         out += [f"<li>{E(x)}</li>" for x in p["details"]]
@@ -173,7 +177,9 @@ def main():
         if name.endswith(".html") and name not in keep:
             os.remove(os.path.join(ROOT, "p", name))
     today = datetime.date.today().isoformat()
-    urls = [(SITE, today)] + [(f"{SITE}p/{p['id']}.html", p.get("date") or today) for p in live]
+    tools = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "index.html")
+    urls = ([(SITE, today)] + [(SITE + f, today) for f in tools]
+            + [(f"{SITE}p/{p['id']}.html", p.get("date") or today) for p in live])
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, d in urls:
