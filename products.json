@@ -234,5 +234,44 @@
       "href": "connecticut-paid-sick-leave-calculator-2027.html",
       "text": "Free: Connecticut paid sick leave calculator for 2027"
     }
+  },
+  {
+    "id": "maryland-famli-contribution-quarterly-re-49ccae",
+    "name": "Maryland FAMLI Contribution & Quarterly Report Tracker 2027: Spreadsheet + Printables",
+    "desc": "A ZIP with a 7-tab .xlsx Maryland FAMLI tracker (no macros) for contributions starting January 1, 2027 that works out each paycheck's FAMLI wages (capped at $192,300 per job) and employee withholding of up to 0.45% (none on pay for 2026 work), applies the small employer discount quarter by quarter from your headcount, totals each quarter's contribution due, your share, hours worked and due dates, and lays out the 19-column Quarterly Wage and Hour Report upload file, plus a filled-in example copy and a 15-page printable US Letter PDF.",
+    "price": 9.0,
+    "date": "2026-12-19",
+    "filename": "Maryland-FAMLI-Tracker-2027.zip",
+    "type": "application/zip",
+    "link": "https://buy.stripe.com/6oU28r7u73pMdTC9Jh0RG07",
+    "active": true,
+    "plink": "plink_1UoOeZDgMtxGdHt3QSo3M5JK",
+    "details": [
+      "Spreadsheet (.xlsx, no macros) using standard functions supported by Excel 2010 or later, LibreOffice Calc and Google Sheets.",
+      "Tabs: Start Here, Settings, Employees (50 rows), Pay Log (2,000 paychecks), Dashboard, QWHR CSV and SOC Codes. A second copy filled with a made-up cafe shows how the checks work.",
+      "Follows the 2027 rules: 0.9% of wages up to the $192,300 social security wage base, counted per job; up to 0.45% withheld from each employee, or none if you pay their share; employers with fewer than 15 employees remit only 0.45%, tested each quarter from the headcount of everyone paid under your EIN, in or outside Maryland.",
+      "First 2027 paycheck: a column for pay for 2026 work, which MD Labor's December 1, 2026 notice says not to withhold from. The notice doesn't say how to report that pay, so by default it still counts in FAMLI wages and the contribution due; a setting leaves it out entirely.",
+      "Hours worked for the quarterly report from actual hours, or the days- or weeks-worked equivalencies in MD Labor's Policy Guidance E-26-006 for employees whose hours you don't track.",
+      "Checks flag missing hours, days or weeks, missing or late notice dates, withholding shortfalls (collect within 6 pay periods or pay it yourself), more than 0.45% withheld so far in the year, a first 2027 paycheck without its 2026 pay entered, missing last names, SSNs that aren't 9 digits and SOC codes that aren't 6 digits.",
+      "Dashboard: each quarter's headcount, small employer test, rate, FAMLI wages, contribution due, amount withheld, your share, due date (April 30, July 31, October 31, January 31) and status, plus where to record filing and payment.",
+      "QWHR CSV tab: one row per Maryland employee for the quarter you pick, with the 19 columns of MD Labor's QWHR File Guide (Version 2, December 2026) in order and format, to paste as values into a new workbook and save as CSV UTF-8.",
+      "Printable PDF, 15 pages, US Letter: the 2027 rules with sources, a January setup checklist, hours methods, an employee roster, 2 paycheck logs, quick amounts at 0.45% and 0.9%, Q1-Q4 worksheets, the 19 QWHR columns, a filing and payment log, and SOC codes for 35 common jobs.",
+      "Rules checked against MD Labor's FAMLI pages, FAQs, policy guidance and QWHR File Guide on December 19, 2026.",
+      "Delivered as one ZIP file (about 1 MB) with a short read-me.",
+      "Doesn't file or pay anything, and doesn't cover private plans, Declarations of Intent, income tax or unemployment insurance.",
+      "A record-keeping tool, not legal, tax or payroll advice. Not affiliated with or endorsed by the State of Maryland."
+    ],
+    "preview": [
+      {
+        "src": "img/maryland-famli-contribution-quarterly-re-49ccae-1.png",
+        "alt": "The printable PDF's cover page and its page of 2027 Maryland FAMLI rules",
+        "caption": "Printable PDF: cover and the 2027 rules page."
+      },
+      {
+        "src": "img/maryland-famli-contribution-quarterly-re-49ccae-2.png",
+        "alt": "A simplified view of the spreadsheet's Pay Log, Dashboard and QWHR CSV tabs with a made-up example cafe",
+        "caption": "Simplified view of the spreadsheet's Pay Log, Dashboard and QWHR CSV tabs with the made-up example (some columns hidden; your copy starts empty)."
+      }
+    ]
   }
 ]
