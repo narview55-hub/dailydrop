@@ -12,7 +12,7 @@ Free tool pages are hand-written .html files in the site root (not index.html); 
 Only products that are active and have a checkout link get a page and a sitemap entry.
 This script never reads or writes keys or delivery URLs.
 """
-import datetime, html, json, os
+import datetime, html, json, os, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://narview55-hub.github.io/dailydrop/"
@@ -158,6 +158,18 @@ def write_readme_list(newest):
         f.write(a + a_mark + "\n" + ("## Products\n\n" + "\n".join(rows) + "\n" if rows else "") + b_mark + b)
 
 
+def last_changed(path, today):
+    """Date of the file's last commit, or today if it is new or has uncommitted changes (keeps sitemap lastmod accurate)."""
+    try:
+        if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", path], cwd=ROOT).returncode != 0:
+            return today
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+        return d or today
+    except OSError:
+        return today
+
+
 def main():
     with open(os.path.join(ROOT, "products.json")) as f:
         items = json.load(f)
@@ -178,7 +190,7 @@ def main():
             os.remove(os.path.join(ROOT, "p", name))
     today = datetime.date.today().isoformat()
     tools = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "index.html")
-    urls = ([(SITE, today)] + [(SITE + f, today) for f in tools]
+    urls = ([(SITE, today)] + [(SITE + f, last_changed(f, today)) for f in tools]
             + [(f"{SITE}p/{p['id']}.html", p.get("date") or today) for p in live])
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

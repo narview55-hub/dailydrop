@@ -229,6 +229,10 @@
         "alt": "The spreadsheet's Employees, Leave Log and Balance Statement tabs with made-up example employees",
         "caption": "Spreadsheet Employees, Leave Log and Balance Statement tabs with the made-up example (some columns hidden; your copy starts empty)."
       }
-    ]
+    ],
+    "tool": {
+      "href": "connecticut-paid-sick-leave-calculator-2027.html",
+      "text": "Free: Connecticut paid sick leave calculator for 2027"
+    }
   }
 ]

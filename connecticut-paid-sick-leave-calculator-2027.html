@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecticut Paid Sick Leave Calculator 2027 (1+ Employees) · Daily Drop</title>
+<meta name="description" content="Free Connecticut paid sick leave calculator for 2027, when the law reaches employers with 1 or more employees. See when an employee starts earning, the 120th-day date, weekly accrual and when the 40-hour cap is reached.">
+<link rel="canonical" href="https://narview55-hub.github.io/dailydrop/connecticut-paid-sick-leave-calculator-2027.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Connecticut Paid Sick Leave Calculator 2027">
+<meta property="og:description" content="From January 1, 2027 Connecticut's paid sick leave law covers employers with 1 or more employees. Enter weekly hours and a hire date to see accrual, the 120th-day date and when 40 hours is reached. Free, runs in your browser.">
+<meta property="og:url" content="https://narview55-hub.github.io/dailydrop/connecticut-paid-sick-leave-calculator-2027.html">
+<meta name="theme-color" content="#0b5d63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Connecticut Paid Sick Leave Calculator 2027","url":"https://narview55-hub.github.io/dailydrop/connecticut-paid-sick-leave-calculator-2027.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in a web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Works out Connecticut paid sick leave accrual for 2027 under Connecticut General Statutes 31-57r to 31-57w: 1 hour of leave for every 30 hours worked up to 40 hours a year, salaried exempt employees presumed to work 40 hours a week, use from the 120th calendar day of employment, and the leave year your business uses."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Who has to give paid sick leave in Connecticut from January 1, 2027?","acceptedAnswer":{"@type":"Answer","text":"Employers with one or more employees in Connecticut. The count comes from your payroll for the week containing January 1 each year. Larger employers were phased in earlier: 25 or more employees on January 1, 2025, and 11 or more on January 1, 2026. Self-employed people, seasonal employees who work 120 days or less in a year, and certain construction-trade union members in multiemployer plans are left out."}},
+{"@type":"Question","name":"How fast does paid sick leave accrue?","acceptedAnswer":{"@type":"Answer","text":"One hour of paid sick leave for every 30 hours worked, up to 40 hours a year. Only hours actually worked count, not paid or unpaid time off. Salaried employees exempt from overtime are presumed to work 40 hours a week, or their normal week if it's shorter, and don't accrue for hours over 40."}},
+{"@type":"Question","name":"When can a new employee start using paid sick leave?","acceptedAnswer":{"@type":"Answer","text":"The statute says on and after the 120th calendar day of the employee's employment. Counting the hire date as day 1, someone hired on March 1, 2027 can use leave from June 28, 2027. The Department of Labor's FAQ says 120 calendar days after the date of hire, which would be one day later. Allowing use from the earlier date meets both. You can always let employees use leave sooner."}},
+{"@type":"Question","name":"How much carries over, and how much can be used?","acceptedAnswer":{"@type":"Answer","text":"Up to 40 hours a year, in one-hour increments. Up to 40 unused hours carry over to the next year, but carryover doesn't raise the 40-hour yearly use limit. Instead of carrying hours over, you may give the full amount at the start of the next year (front-loading)."}}
+]}]}</script>
+<style>
+.calc-intro h1{font-size:clamp(34px,5vw,56px);max-width:22ch;margin-bottom:.35em}
+.calc-intro .sub{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:44em;margin:0}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(16,32,30,.35)}
+.calc label,.calc .lab{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.calc .hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.calc input[type=number],.calc input[type=date],.calc select{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 22px}
+.seg{display:inline-flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;flex-wrap:wrap}
+.seg button{font:600 15px/1 var(--sans);color:var(--ink);background:transparent;border:0;border-radius:9px;padding:11px 14px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(16,32,30,.18);color:var(--teal)}
+.seg button:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.out{margin-top:26px}
+.out h2{font-size:28px;margin-bottom:.3em}
+.bigsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:0 0 18px}
+.bigsum div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.bigsum small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.bigsum b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.25;display:block}
+.bigsum span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.res{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.res th,table.res td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.res th:first-child,table.res td:first-child{text-align:left}
+table.res thead th{font-size:13px;color:var(--mute);font-weight:600;background:var(--bg);white-space:normal;vertical-align:bottom;min-width:5.5em}
+table.res tr.reset td{background:color-mix(in oklab,var(--stamp) 9%,var(--surface));font-size:14px;text-align:left;white-space:normal}
+table.res tbody tr:last-child td{border-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.warn{border-left:4px solid var(--stamp);background:color-mix(in oklab,var(--stamp) 10%,var(--surface));padding:10px 14px;border-radius:8px;font-size:14.5px;margin:12px 0}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:10px 0 0}
+.who div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.who b{display:block;margin-bottom:4px}
+.who p{margin:0;font-size:15px;color:var(--mute)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,30px);margin-top:8px}
+@media(max-width:700px){.cta{grid-template-columns:minmax(0,1fr)}}
+.cta h2{font-size:clamp(24px,3vw,32px);margin-bottom:.3em}
+.cta p{margin:0;color:var(--mute)}
+.faq{max-width:780px}
+.faq h3{font-size:22px;margin:1.4em 0 .35em}
+.faq p{margin:0 0 .6em}
+.faq ul{margin:0 0 .6em;padding-left:20px}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:560px){
+  .calc{padding:16px 14px}
+  table.res{font-size:14px}
+  table.res th,table.res td{padding:8px 7px}
+  .bigsum b{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 14h10"/></svg></span>Daily Drop</a>
+  <nav><a href="./#shop">Shop</a><a href="./#tools">Free tools</a><a href="./#how">How it works</a><a href="./#policies">Policies</a></nav>
+</div></header>
+
+<main>
+<section class="band calc-intro" style="padding-bottom:0"><div class="wrap">
+  <p class="eyebrow"><span class="dot"></span>Free tool · rules checked against CT DOL and the statute on Dec 18, 2026</p>
+  <h1>Connecticut paid sick leave calculator for 2027</h1>
+  <p class="sub">On January 1, 2027 Connecticut's paid sick leave law reaches most employers with even one employee in the state. Enter an employee's usual weekly hours and hire date to see when they start earning leave, when they can first use it, how much they earn each week and when they reach the 40-hour yearly cap. It's built for employers first covered on January 1, 2027, and it runs in your browser: nothing you enter is uploaded.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="calc">
+  <div class="fields">
+    <div>
+      <span class="lab" id="type-l">Employee is paid</span>
+      <div class="seg" role="group" aria-labelledby="type-l">
+        <button type="button" id="t-hourly" aria-pressed="true">Hourly</button>
+        <button type="button" id="t-exempt" aria-pressed="false">Salaried, exempt</button>
+      </div>
+      <p class="hint" id="type-h">Every hour actually worked counts, overtime included.</p>
+    </div>
+    <div>
+      <label for="hours" id="hours-l">Hours worked in a usual week</label>
+      <input type="number" id="hours" min="1" max="100" step="0.5" inputmode="decimal" value="40">
+      <p class="hint">Use an average if it varies. Paid time off doesn't count as hours worked.</p>
+    </div>
+    <div>
+      <label for="hire">Hire date (optional)</label>
+      <input type="date" id="hire" min="1950-01-01" max="2027-12-31">
+      <p class="hint">Leave blank for someone hired on or before September 3, 2026.</p>
+    </div>
+    <div>
+      <label for="ytype">Your leave year</label>
+      <select id="ytype">
+        <option value="cal">Calendar year (January 1)</option>
+        <option value="m7">Starts July 1</option>
+        <option value="m10">Starts October 1</option>
+        <option value="m4">Starts April 1</option>
+        <option value="anniv">Each employee's hire anniversary</option>
+      </select>
+      <p class="hint">The law lets you use any 365-day period you already use for benefits. The 40-hour caps restart on that date.</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" id="go">Calculate <span class="arr" aria-hidden="true">→</span></button>
+    <span class="note">Results update as you type.</span>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+</div>
+<p class="small" style="margin-top:14px">A calculator, not legal advice. It assumes the same hours every week, spread evenly, and shows whole hours earned (1 hour for each full 30 hours worked). Your records should follow the hours actually worked in each pay period. Rules are from the <a href="https://portal.ct.gov/dol/divisions/legal/connecticut-leave-programs/paid-sick-leave-faqs">Connecticut Department of Labor's Paid Sick Leave FAQs</a> and <a href="https://prdext2.cga.ct.gov/2024/ACT/PA/PDF/2024PA-00008-R00HB-05005-PA.PDF">Public Act 24-8</a>. Not affiliated with the State of Connecticut.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <div>
+      <h2>Track every employee's hours and balances</h2>
+      <p>The <b>Connecticut Paid Sick Leave Tracker 2027</b> is a spreadsheet for up to 40 employees. It accrues leave from the hours you log and flags leave taken before the 120th day, in part-hours or over 40 hours a year. It works out carryover and prints a balance statement for each employee. It comes with a 15-page printable record kit. $9, no subscription.</p>
+    </div>
+    <a class="btn" href="p/connecticut-paid-sick-leave-tracker-2027-63d6ae.html">See what's inside <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap faq">
+  <h2>Connecticut paid sick leave in 2027, explained</h2>
+
+  <h3>Who has to give paid sick leave in Connecticut from January 1, 2027?</h3>
+  <p>Employers with one or more employees in Connecticut. The count comes from your payroll for the week containing January 1 each year. Larger employers were phased in earlier: 25 or more employees on January 1, 2025, and 11 or more on January 1, 2026.</p>
+  <div class="who">
+    <div><b>Left out</b><p>Self-employed people (an owner with no employees isn't an "employer"), seasonal employees who work 120 days or less in a year, and certain construction-trade union members in multiemployer plans.</p></div>
+    <div><b>Part-time employees</b><p>Covered. Leave accrues from hours worked, so someone working 15 hours a week earns 1 hour about every two weeks.</p></div>
+    <div><b>An existing PTO policy</b><p>Counts if it gives at least as much: accrual and maximums equal to or greater than the law's, usable for the same reasons. You can't require documentation for the first 40 hours; for PTO hours above 40 your usual attendance rules can apply.</p></div>
+    <div><b>Household employers</b><p>The statute doesn't mention them. See the question on nannies and household workers below.</p></div>
+  </div>
+
+  <h3>How fast does paid sick leave accrue?</h3>
+  <p>One hour of paid sick leave for every 30 hours worked, up to 40 hours a year. Only hours actually worked count, not paid or unpaid time off. Salaried employees exempt from overtime are presumed to work 40 hours a week, or their normal week if it's shorter, and don't accrue for hours over 40. For an employer first covered in 2027, accrual starts on January 1, 2027 for everyone already on staff and on the first day for later hires. Employers with 11 or more employees were covered earlier, so their employees' accrual started then.</p>
+
+  <h3>When can a new employee start using paid sick leave?</h3>
+  <p>The statute says "on and after the one hundred twentieth calendar day of such employee's employment." Counting the hire date as day 1, someone hired on March 1, 2027 can use leave from June 28, 2027. The Department of Labor's FAQ says "120 calendar days after their date of hire," which would be one day later. Allowing use from the earlier date meets both. You can always let employees use leave sooner. Anyone hired on or before September 3, 2026 has passed their 120th day by January 1, 2027. The wait is one-time: a rehired employee who already met it doesn't wait again, but unused leave isn't kept after a break in service, so they start accruing from zero.</p>
+
+  <h3>How much carries over, and how much can be used?</h3>
+  <p>Up to 40 hours a year, in one-hour increments. Up to 40 unused hours carry over to the next year, but carryover doesn't raise the 40-hour yearly use limit. Instead of carrying hours over, you may give the full amount at the start of the next year ("front-loading").</p>
+  <p>The law doesn't require advance notice: employees should tell you as soon as practicable under your usual call-out policy. You can't require documentation that leave was taken for a permitted reason. Unused leave doesn't have to be paid out when someone leaves, unless your policy, an employment contract or a union contract says so.</p>
+
+  <h3>What can it be used for?</h3>
+  <ul>
+    <li>The employee's or a family member's illness, injury or health condition, diagnosis or treatment of a mental or physical illness or injury, or preventive care.</li>
+    <li>A mental health wellness day for the employee's own emotional and psychological well-being.</li>
+    <li>Closure of your place of business, or of a family member's school or place of care, by order of a public official because of a public health emergency.</li>
+    <li>When a health authority, the employer or a health care provider determines that the employee or a family member puts others' health at risk because of exposure to a communicable disease.</li>
+    <li>When the employee or a family member is a victim of family violence or sexual assault and needs time for medical care, counseling, victim services, relocation or civil or criminal proceedings.</li>
+  </ul>
+  <p>"Family member" means a spouse (including a registered domestic partner), sibling, child of any age (biological, adopted, foster, step or ward), grandparent, grandchild or parent, or someone related by blood or affinity whose close association with the employee is equivalent to those relationships.</p>
+
+  <h3>What do I pay for an hour of sick leave?</h3>
+  <p>The employee's normal hourly wage or the state minimum wage, whichever is higher. Overtime and commissions aren't included. For pay that varies, use the average hourly wage from the pay period before the leave.</p>
+
+  <h3>What records and notices do I need?</h3>
+  <p>Keep records of each employee's hours worked, leave accrued and leave used for at least 3 years, and let employees see them. Post the Department of Labor's notice in English and Spanish, and give each employee written notice. Remote employees can get it by email or a digital platform. The Department's FAQ sets the written-notice deadline as January 1, 2025 or the employee's first day, whichever is later, and gives no separate date for employers first covered in 2027. You can't retaliate against an employee for requesting or using leave or for filing a complaint. A violation found by the Labor Commissioner carries a $100 civil penalty each, and the Commissioner can order payment for leave, reinstatement and back wages.</p>
+
+  <h3>Do nannies and other household employees count?</h3>
+  <p>The statute doesn't say. It defines an employer as "any person, firm, business" or other entity that employs one or more individuals in the state, and an employee as "an individual engaged in service to an employer in the business of the employer". It leaves out only self-employed people, seasonal employees and certain union construction workers. The Department of Labor's FAQ doesn't address household workers. The Connecticut Business &amp; Industry Association <a href="https://www.cbia.com/?p=173310">has flagged</a> that families employing a nanny, housekeeper or personal care attendant should take note. If you employ someone in your home, ask the Department of Labor's Legal Division how the law applies to you: (860) 263-6755, DOL.LegalDivision@ct.gov or its <a href="https://ctdol.jotform.com/CT1/DOLHelp">online inquiry form</a>. For the payroll side, the <a href="p/nanny-household-employee-payroll-tracker-b2e285.html">Nanny &amp; Household Employee Payroll Tracker</a> covers each paycheck's social security and Medicare and the year-end W-2 and Schedule H totals.</p>
+
+  <h3>Is my data uploaded anywhere?</h3>
+  <p>No. The calculation runs in your browser, and nothing you type leaves your device.</p>
+
+  <p class="small">Sources: <a href="https://portal.ct.gov/dol/divisions/legal/connecticut-leave-programs/paid-sick-leave-faqs">Connecticut Department of Labor, Paid Sick Leave FAQs</a>; <a href="https://prdext2.cga.ct.gov/2024/ACT/PA/PDF/2024PA-00008-R00HB-05005-PA.PDF">Public Act 24-8</a>, which amended Connecticut General Statutes sections 31-57r to 31-57w. Checked December 18, 2026.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Daily Drop · Digital downloads</span><span>Secure payments by Stripe</span></div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const DAY = 86400000;
+  const LAW = Date.UTC(2027, 0, 1), END = Date.UTC(2027, 11, 31);
+  const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const fmt = t => new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  const fmtS = t => new Date(t).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+  const parseDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
+  const n1 = x => (Math.round(x * 10) / 10).toLocaleString('en-US');
+  let exempt = false;
+
+  const setType = ex => {
+    exempt = ex;
+    $('t-hourly').setAttribute('aria-pressed', String(!ex));
+    $('t-exempt').setAttribute('aria-pressed', String(ex));
+    $('type-h').textContent = ex
+      ? 'Presumed to work 40 hours a week, or their normal week if shorter. Hours over 40 don\'t accrue.'
+      : 'Every hour actually worked counts, overtime included.';
+    $('hours-l').textContent = ex ? 'Normal hours in a work week' : 'Hours worked in a usual week';
+    run();
+  };
+
+  const run = () => {
+    const out = $('out');
+    const raw = parseFloat(String($('hours').value).replace(',', '.'));
+    const hireRaw = $('hire').value;
+    const hire = hireRaw ? parseDate(hireRaw) : null;
+    const yt = $('ytype').value;
+    if (!(raw >= 1) || raw > 100) { out.innerHTML = '<p class="warn">Enter the hours worked in a usual week (between 1 and 100).</p>'; return; }
+    if (hireRaw && hire === null) { out.innerHTML = '<p class="warn">Enter the hire date as a full date.</p>'; return; }
+    if (hire !== null && hire > END) { out.innerHTML = '<p class="warn">This calculator covers 2027. Pick a hire date on or before December 31, 2027.</p>'; return; }
+    if (yt === 'anniv' && hire === null) { out.innerHTML = '<p class="warn">To use each employee\'s hire anniversary as the leave year, enter the hire date.</p>'; return; }
+
+    const weekly = exempt ? Math.min(raw, 40) : raw;
+    const perDay = weekly / 7;
+    const start = hire !== null && hire > LAW ? hire : LAW;
+    const useFrom = hire !== null ? hire + 119 * DAY : null;
+
+    // Leave years inside [start, END]
+    let bound = null;
+    if (yt.startsWith('m')) bound = Date.UTC(2027, +yt.slice(1) - 1, 1);
+    if (yt === 'anniv') { const h = new Date(hire); bound = Date.UTC(2027, h.getUTCMonth(), h.getUTCDate()); }
+    const segs = [];
+    if (bound !== null && bound > start && bound <= END) { segs.push({ a: start, b: bound - DAY }); segs.push({ a: bound, b: END }); }
+    else segs.push({ a: start, b: END });
+    // Hours worked toward the next accrual hour carry into a new leave year unless the cap was reached.
+    let carry = 0;
+    segs.forEach(s => {
+      s.carry = carry;
+      const t = s.a + (Math.ceil((1200 - carry) / perDay - 1e-9) - 1) * DAY;
+      s.cap = t <= s.b ? t : null;
+      const tot = carry + perDay * ((s.b - s.a) / DAY + 1);
+      carry = tot >= 1200 ? 0 : tot % 30;
+    });
+    const segOf = t => segs.find(s => t >= s.a && t <= s.b);
+    const worked = t => { const s = segOf(t); return perDay * ((t - s.a) / DAY + 1); };
+    const earned = t => { const s = segOf(t); return Math.min(40, Math.floor((s.carry + worked(t)) / 30 + 1e-9)); };
+
+    const firstHour = start + (Math.ceil(30 / perDay - 1e-9) - 1) * DAY;
+    const two = segs.length > 1;
+
+    let useTxt, useSub;
+    if (useFrom === null) { useTxt = 'Right away'; useSub = 'Hired on or before Sep 3, 2026, so the 120-day wait is over'; }
+    else if (useFrom <= start) { useTxt = 'Right away'; useSub = '120th day of employment: ' + fmtS(useFrom); }
+    else { useTxt = fmt(useFrom); useSub = '120th calendar day of employment'; }
+
+    const capIdx = segs.findIndex(s => s.cap !== null);
+    let capTxt, capSub;
+    if (capIdx === 0) {
+      capTxt = fmt(segs[0].cap);
+      capSub = two ? 'In the leave year ending ' + fmtS(segs[0].b) : 'After 1,200 hours worked in 2027';
+    } else if (capIdx === 1) {
+      capTxt = fmt(segs[1].cap);
+      capSub = 'In the leave year starting ' + fmtS(segs[1].a) + '. The leave year ending ' + fmtS(segs[0].b) + ' stops at ' + earned(segs[0].b) + ' hours.';
+    } else {
+      capTxt = 'Not in 2027';
+      capSub = two
+        ? earned(segs[0].b) + ' hours by ' + fmtS(segs[0].b) + ', then ' + earned(END) + ' in the new leave year by Dec 31'
+        : 'Earns ' + earned(END) + ' hours by Dec 31, 2027';
+    }
+
+    let h = '<h2>Results</h2><div class="bigsum">';
+    h += '<div><small>Starts earning leave</small><b>' + fmt(start) + '</b><span>' + (hire !== null && hire >= LAW ? 'First day of employment' : 'The day the law reaches employers with 1+ employees') + '</span></div>';
+    h += '<div><small>Can first use leave</small><b>' + useTxt + '</b><span>' + useSub + '</span></div>';
+    const wk = Math.round(weekly / 30 * 100) / 100;
+    h += '<div><small>Earns each week</small><b>' + wk.toLocaleString('en-US') + (wk === 1 ? ' hour' : ' hours') + '</b><span>' + n1(weekly) + ' hours worked ÷ 30; first full hour on ' + fmtS(firstHour) + '</span></div>';
+    h += '<div><small>Reaches the 40-hour cap</small><b>' + capTxt + '</b><span>' + capSub + '</span></div>';
+    h += '</div>';
+
+    if (exempt && raw > 40) h += '<p class="warn">Exempt employees don\'t accrue for hours over 40 a week, so this uses 40 hours, not ' + n1(raw) + '.</p>';
+    if (useFrom !== null && useFrom > END) h += '<p class="warn">This employee can\'t use leave until ' + fmt(useFrom) + ', after the end of 2027. Hours earned in the meantime still count.</p>';
+
+    h += '<div class="tablewrap"><table class="res"><thead><tr><th scope="col">Month</th><th scope="col">Hours worked this leave year</th><th scope="col">Leave earned this leave year (hours)</th><th scope="col">Can use it?</th></tr></thead><tbody>';
+    for (let m = new Date(start).getUTCMonth(); m < 12; m++) {
+      const ms = Date.UTC(2027, m, 1), me = Date.UTC(2027, m + 1, 0);
+      if (two && segs[1].a >= ms && segs[1].a <= me) {
+        const prev = earned(segs[0].b);
+        h += '<tr class="reset"><td colspan="4">New leave year from ' + fmt(segs[1].a) + ': the 40-hour caps restart. Whatever is unused of the ' + prev + ' hours earned carries over (up to 40), unless you front-load the new year instead.' +
+          (segs[1].carry > 0 ? ' The ' + n1(segs[1].carry) + ' hours already worked toward the next hour count toward it.' : '') + '</td></tr>';
+      }
+      let use = 'Yes';
+      if (useFrom !== null && useFrom > me) use = 'Not yet';
+      else if (useFrom !== null && useFrom > ms && useFrom > start) use = 'From ' + fmtS(useFrom);
+      h += '<tr><td>' + MON[m] + ' 2027</td><td>' + n1(worked(me)) + '</td><td>' + earned(me) + '</td><td>' + use + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+
+    h += '<p class="note" style="margin-top:12px">' +
+      (two ? 'The leave year starting ' + fmtS(segs[1].a) + ' runs into 2028; by December 31, 2027 it has ' + earned(END) + ' hours earned. ' : 'By December 31, 2027: ' + earned(END) + ' hours earned. ') +
+      (useFrom !== null && useFrom > END ? 'From their 120th day, they can use up to 40 hours a leave year, in one-hour increments. ' : 'They can use up to 40 hours in each leave year, in one-hour increments. ') +
+      'At the end of a leave year up to 40 unused hours carry over, unless you front-load the next year\'s 40 hours instead. ' +
+      'Whole hours are shown. Crediting partial hours sooner is allowed, since it gives at least what the law requires.</p>' +
+      '<p class="note">These dates assume your business is first covered on January 1, 2027. If you had 11 or more employees and were covered in 2025 or 2026, accrual started then, so balances and cap dates will differ.</p>';
+    out.innerHTML = h;
+  };
+
+  $('t-hourly').onclick = () => setType(false);
+  $('t-exempt').onclick = () => setType(true);
+  $('go').onclick = run;
+  ['hours', 'hire', 'ytype'].forEach(id => { $(id).addEventListener('input', run); $(id).addEventListener('change', run); });
+  run();
+}
+</script>
+</body>
+</html>
